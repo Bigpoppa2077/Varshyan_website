@@ -1,0 +1,8 @@
+jordan.txt - "Nike Air Jordan 1" by DeezVertz, https://sketchfab.com/3d-models/nike-air-jordan-1-fbe52211197c4b449f29de5aa4eb0611
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Fan model; Nike and Air Jordan are trademarks of Nike, Inc. Not affiliated.
+Changes: right shoe only, simplified, textures re-encoded to WebP 768, quantized; fitted to V's feet in-game (mirrored for the left foot).
+
+shoe.txt - "Materials Variants Shoe" (Street colourway), Khronos Group glTF Sample Assets (used for the DRIP SUPPLY shoe wall)
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Khronos logos/trademarks excluded.
+Changes: Street variant baked in, textures re-encoded to WebP 1024, quantized.

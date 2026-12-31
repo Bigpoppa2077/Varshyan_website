@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varshyan Suresh · Work</title><meta property="og:type" content="website"><meta property="og:title" content="Varshyan Suresh: web, mobile, games and ML"><meta property="og:description" content="Developer portfolio. See my work, or play a day in my life as a 3D game."><meta property="og:image" content="https://varshyan-website.vercel.app/game/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Varshyan Suresh"><meta property="og:url" content="https://varshyan-website.vercel.app/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Varshyan Suresh: web, mobile, games and ML"><meta name="twitter:description" content="Developer portfolio. See my work, or play a day in my life as a 3D game."><meta name="twitter:image" content="https://varshyan-website.vercel.app/game/og.jpg"><link rel="canonical" href="https://varshyan-website.vercel.app/">
+<meta name="claude:search" content="Portfolio site of a Bengaluru developer: projects, internships, a hire-me section and a resume link. The hero shows his 3D character standing beside a meme card that changes with the time of day; tap him to flex, or open a playable 3D day in his life. Bold, quirky, comic style with meme posters.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta name="description" content="Varshyan Suresh builds web apps, mobile apps, games and ML, from front end to back end.">
+<style>
+/* VOICE: clean and confident, with the odd joke in a comment bubble (the Hardware Heads habit).
+   IDEA: a Hardware Heads profile page: calm cards, one loud moment, comments under the work.
+   PICTURE: no picture up top; a bright yellow band of big words, stack tags and one comment thread.
+   COLOUR and TYPE: warm white, ink; red for the one main button, yellow and teal only in bubbles and stickers; Anton for names and titles, Nunito Sans for reading.
+   LAYOUT: short hero, then a two-column grid of project cards; each opens its own page; about and links at the end. */
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url(fonts/marker.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#141210);--card:light-dark(#ffffff,#1d1a17);--edge:light-dark(#e7dfd1,#34302a);--ink:light-dark(#141210,#f3ece0);--soft:light-dark(#6b5f51,#b4a894);--shadow:light-dark(#141210,#000);--red:#e0262d;--yellow:#ffd23f;--teal:#1f6f68}
+/* browsers without light-dark(): same palettes, picked by the system theme */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#faf8f4;--card:#ffffff;--edge:#e7dfd1;--ink:#141210;--soft:#6b5f51;--shadow:#141210}@media (prefers-color-scheme:dark){:root{--bg:#141210;--card:#1d1a17;--edge:#34302a;--ink:#f3ece0;--soft:#b4a894;--shadow:#000}}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.bar{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;font:400 20px Anton;border:2px solid var(--shadow);border-radius:8px;box-shadow:2px 2px 0 var(--shadow);transform:rotate(-5deg)}
+nav{display:flex;align-items:center;gap:6px}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:color-mix(in srgb,var(--yellow) 30%,transparent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid var(--shadow);border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--yellow);color:#141210}
+nav .btn{min-height:40px;padding:0 14px;font-size:15px;margin-left:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* comment bubbles, from Hardware Heads */
+.thread{display:flex;flex-direction:column;gap:6px}
+.b{width:fit-content;max-width:300px;margin:0;border:1.5px solid #141210;border-radius:13px;padding:6px 12px;font-weight:700;font-size:15px;line-height:1.35;background:var(--yellow);color:#141210;border-bottom-left-radius:3px}
+.b:nth-child(2){align-self:flex-end;background:var(--red);color:#fff;border-bottom-left-radius:13px;border-bottom-right-radius:3px}
+.b:nth-child(3){background:var(--teal);color:#fff}
+.b small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.sm .b{font-size:14px;padding:5px 11px;max-width:270px}
+
+/* hero: words only, one bright band */
+.hero{--sky:#0b0d1a;--ht:#f6f0e4;--acc:#ffd23f;--dds:#ffd23f;--ddo:.22;background:var(--sky);color:var(--ht);border-bottom:2.5px solid #141210;padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px);transition:background .6s,color .6s}
+.hero[data-time=morning]{--sky:#ffd6b5;--ht:#141210;--acc:#e0262d;--dds:#141210;--ddo:.14}
+.hero[data-time=afternoon]{--sky:#bfe4f5;--ht:#141210;--acc:#e0262d;--dds:#141210;--ddo:.14}
+.hero[data-time=evening]{--sky:#3a2655;--ht:#f6f0e4;--acc:#ffb347;--dds:#ffb347;--ddo:.2}
+.hero h1 span:last-child .ch,.hero h1>span:last-child{color:var(--acc)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.stars{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.hero[data-time=night] .stars{opacity:1}.hero[data-time=evening] .stars{opacity:.45}
+.orb{position:absolute;border-radius:50%;border:2.5px solid #141210;transition:all .8s cubic-bezier(.2,.9,.3,1)}
+.hero[data-time=morning] .orb{width:150px;height:150px;right:19%;top:46%;background:#ff9f43;box-shadow:0 0 0 18px rgba(255,159,67,.18)}
+.hero[data-time=afternoon] .orb{width:110px;height:110px;right:6%;top:9%;background:#ffd23f;box-shadow:0 0 0 20px rgba(255,210,63,.22)}
+.hero[data-time=evening] .orb{width:190px;height:190px;right:16%;top:62%;background:#ff7a45;box-shadow:0 0 0 22px rgba(255,122,69,.15)}
+.hero[data-time=night] .orb{width:84px;height:84px;right:8%;top:10%;background:#f6f0e4;box-shadow:inset -22px -8px 0 0 #d9d2c2;border-color:#f6f0e4}
+.stage-r{display:flex;flex-direction:column;align-items:center;gap:14px;justify-self:end;width:min(100%,380px)}
+.stage-r .thread{align-self:stretch}
+.mascot{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.mascot img{display:block;width:auto;max-width:100%;max-height:min(330px,46vh);margin:0 auto;height:auto;filter:drop-shadow(5px 6px 0 rgba(20,18,16,.35));transform-origin:50% 90%;transition:filter .6s}
+.hero[data-time=evening] .mascot img{animation:rep 2.2s ease-in-out infinite}
+@keyframes rep{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(-7px)}}
+.hero[data-time=night] .mascot img{filter:drop-shadow(5px 6px 0 rgba(0,0,0,.5))}
+.m-can,.m-zzz{position:absolute;display:none}
+.m-can{width:11%;right:-9%;bottom:34%;transform:rotate(10deg)}
+.hero[data-time=night] .m-can{display:block}
+.m-zzz{width:16%;left:58%;top:-4%}
+.hero[data-time=morning] .m-zzz{display:block}
+.m-zzz text{animation:zz 2.4s ease-in-out infinite}.m-zzz text:nth-child(2){animation-delay:.4s}.m-zzz text:nth-child(3){animation-delay:.8s}
+@keyframes zz{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.times{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:4px;border:2px solid #141210;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #141210}
+.times button{font:800 13px "Nunito Sans";min-height:34px;padding:0 12px;border-radius:999px;border:0;background:none;color:#141210;cursor:pointer}
+.times button[aria-pressed=true]{background:#141210;color:#ffd23f}
+.hero[data-time=evening] .tags li:nth-child(3n+2),.hero[data-time=night] .tags li:nth-child(3n+2){background:#ffd23f;color:#141210}
+.kick{font-weight:800;font-size:17px;margin-bottom:10px}
+.hero h1{font-size:clamp(60px,9.4vw,148px);line-height:.9;letter-spacing:0}
+.hrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end;margin-top:clamp(24px,3vw,40px)}
+.hero .lede{font-size:clamp(30px,3.6vw,48px);line-height:1.1;font-weight:900;letter-spacing:-.01em;max-width:18ch;margin-bottom:12px}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);font-weight:700;max-width:40ch;margin-bottom:22px}
+.tags{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-weight:800;font-size:15px;padding:5px 13px;border:2px solid #141210;border-radius:999px;background:#fff;color:#141210}
+.tags li:nth-child(3n+2){background:#141210;color:#ffd23f}
+.tags li:nth-child(3n){background:var(--red);color:#fff}
+.hero .btn{border-color:#141210;box-shadow:3px 3px 0 #141210}
+.hero .btn.ghost{background:#fff;color:#141210;border-color:#141210}
+.hero .btn.ghost:hover{background:#141210;color:#ffd23f}
+.hero .thread{justify-self:end}
+.hero .b{font-size:17px;max-width:320px;box-shadow:3px 3px 0 #141210}
+.hero .b:first-child{background:#fff}
+.links{display:flex;gap:20px;font-weight:700;font-size:15px}
+.links a{text-decoration:none;border-bottom:2px solid var(--edge);padding:4px 0}
+.links a:hover{border-color:var(--red)}
+#work{padding-top:clamp(56px,7vw,96px)}
+
+/* work */
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 32px;margin-bottom:28px}
+.head h2{font-size:clamp(48px,6vw,76px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,32px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--edge);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .12s,box-shadow .12s,border-color .12s}
+.card:hover{border-color:var(--shadow);box-shadow:5px 5px 0 var(--shadow);transform:translate(-2px,-2px)}
+.card img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover;border-bottom:1.5px solid var(--edge)}
+.cb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);font-weight:600}
+.pill{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 16%,transparent);color:light-dark(#155550,#7fd3c8);white-space:nowrap}
+.pill.wip{background:color-mix(in srgb,var(--yellow) 30%,transparent);color:light-dark(#6d5200,#ffd23f)}
+.card h3{font-size:clamp(28px,2.6vw,34px)}
+.card p.l{color:var(--soft)}
+.card .thread{margin-top:8px}
+.grid .card:first-child,.grid .card:last-child{grid-column:1/-1;flex-direction:row}
+.grid .card:first-child img,.grid .card:last-child img{width:58%;border-bottom:0;border-right:1.5px solid var(--edge)}
+.grid .card:first-child .cb,.grid .card:last-child .cb{justify-content:center;padding:32px}
+.frs{padding-top:clamp(64px,8vw,110px)}
+.frs h2{font-size:clamp(48px,6vw,76px);margin-bottom:16px}
+.frs .big{font-size:20px;max-width:36ch;margin-bottom:24px}
+.sam{display:flex;align-items:flex-end;gap:14px}
+.sam img{width:clamp(130px,16vw,200px);height:auto;filter:drop-shadow(4px 5px 0 rgba(20,18,16,.3))}
+.sam .thread{margin-bottom:12px}
+.credits{width:100%;margin:6px 0 0;font-size:13px;color:var(--soft)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px 48px;margin-bottom:32px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1.5px solid var(--edge)}
+.shots figcaption{margin-top:10px;font-weight:700;font-size:15px;color:var(--soft)}
+
+/* project page */
+.pv{padding-top:28px;padding-bottom:72px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none;margin-bottom:14px}
+.back:hover{color:var(--red)}
+.pv .cover{border:2.5px solid var(--shadow);border-radius:20px;overflow:hidden;box-shadow:7px 7px 0 var(--shadow);margin-bottom:36px}
+.pv .cover img{width:100%;aspect-ratio:4/3;max-height:72vh;object-fit:cover}
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.pv h1{font-size:clamp(52px,6.4vw,84px);margin-bottom:14px}
+.pv .lead{font-size:20px;margin-bottom:24px}
+dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid var(--edge)}
+dt,dd{margin:0;padding:10px 0;border-bottom:1px solid var(--edge)}
+dt{color:var(--soft);font-weight:700;font-size:15px}
+.did{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+.did li{position:relative;padding-left:26px}
+.did li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:4px;background:var(--yellow);border:1.5px solid #141210}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--edge)}
+.pn a{text-decoration:none;display:flex;flex-direction:column}
+.pn a:last-child{text-align:right}
+.pn small{color:var(--soft);font-weight:700}
+.pn b{font:400 24px/1.1 Anton;text-transform:uppercase}
+.pn a:hover b{color:var(--red)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(56px,7vw,96px)}
+.about h2{font-size:clamp(48px,6vw,76px);margin-bottom:18px}
+.about .big{font-size:20px;margin-bottom:26px;max-width:34ch}
+.rows{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--edge)}
+.rows li{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--edge)}
+.rows .d{color:var(--soft);font-weight:700;font-size:15px;white-space:nowrap}
+.rows span.s{display:block;color:var(--soft);font-size:15px}
+.label{font-weight:800;font-size:15px;margin:0 0 10px}
+footer{border-top:1px solid var(--edge);padding:22px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+footer .links{margin:0}
+.quip{color:var(--soft)}
+
+.view{display:none}.view.on{display:block}
+
+/* FRS years */
+.years{list-style:none;margin:0 0 clamp(28px,4vw,44px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.years li{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.yr{font:400 clamp(44px,4.6vw,60px)/.9 Anton;color:var(--red)}
+.years h3{font-size:26px}
+.years p{color:var(--soft)}
+.years .st{font-size:14px;font-weight:800;color:var(--ink);margin-top:auto;padding-top:6px}
+
+/* doodles */
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.doodles{position:absolute;inset:0;pointer-events:none}
+.dd{position:absolute;width:clamp(34px,3.6vw,52px);height:clamp(34px,3.6vw,52px);fill:none;stroke:var(--dds);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:var(--ddo);transition:stroke .6s,opacity .6s;transform:rotate(var(--r))}
+@media (prefers-reduced-motion:no-preference){.dd{animation:bob 9s ease-in-out infinite;animation-delay:var(--dl)}}
+@keyframes bob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 6deg)) translateY(-10px)}}
+@media(max-width:560px){.dd:nth-child(3n){display:none}}
+
+/* the hard part */
+.hard{margin-top:32px;padding:24px;border:2px solid var(--shadow);border-radius:18px;background:var(--card);box-shadow:5px 5px 0 var(--shadow)}
+.hard h2{font-size:30px;margin-bottom:10px}
+.hard>p{color:var(--soft)}
+.hard ol{margin:14px 0;padding-left:22px;display:grid;gap:10px}
+.hard li::marker{font:400 18px Anton;color:var(--red)}
+.hard .lesson{font-weight:800;color:var(--ink)}
+
+/* press F */
+.cornerf{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:12px;max-width:360px;padding:8px;border:2px solid #141210;border-radius:16px;background:var(--card);box-shadow:3px 3px 0 #141210}
+.fwrap{position:relative;flex:none}
+.fkey{display:grid;place-items:center;width:44px;height:44px;border:2px solid #141210;border-radius:9px;background:var(--yellow);color:#141210;font:400 24px Anton;box-shadow:0 3px 0 #141210;cursor:pointer;transition:transform .05s,box-shadow .05s}
+.fkey:active,.fkey.hit{transform:translateY(3px);box-shadow:none}
+.ftoast{position:absolute;left:0;bottom:calc(100% + 8px);white-space:nowrap;background:#141210;color:var(--yellow);font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px;display:none}
+.ftoast.on{display:block}
+.ftext{display:flex;flex-direction:column;min-width:0}
+.ftext b{font-size:14px;line-height:1.3}
+.ftext span{font-size:12px;color:var(--soft)}
+.ftext kbd{font:800 11px "Nunito Sans";border:1px solid var(--edge);border-radius:4px;padding:0 4px;background:var(--bg)}
+.fmin{align-self:flex-start;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--edge);border-radius:7px;background:none;color:var(--soft);cursor:pointer;flex:none}
+.fmin:hover{border-color:var(--ink);color:var(--ink)}
+.cornerf.tucked{padding:6px;gap:6px}
+.cornerf.tucked .ftext{display:none}
+.cornerf.tucked .fmin svg{transform:scaleX(-1)}
+@media(max-width:640px){.cornerf{padding:6px}.cornerf .ftext,.cornerf .fmin{display:none}}
+
+/* open to work */
+.otw{display:inline-flex;align-items:center;gap:8px;margin-left:12px;padding:3px 12px;border:2px solid #141210;border-radius:999px;background:#fff;color:#141210;text-decoration:none;font-size:14px;vertical-align:1px}
+.otw i{width:9px;height:9px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.25)}
+.otw:hover{background:#141210;color:#ffd23f}
+.hire{padding-top:clamp(64px,8vw,110px)}
+.hirebox{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.poster{position:relative;margin:0;padding:clamp(10px,1.4vw,16px);background:#fff;border:3px solid #141210;border-radius:10px;box-shadow:10px 10px 0 #141210}
+.poster img{display:block;width:100%;height:auto;border-radius:4px}
+.poster .b{position:absolute;margin:0;max-width:62%;font-size:clamp(16px,1.6vw,21px)}
+.poster .b{box-shadow:3px 3px 0 #141210;border-width:2px}
+.poster .pb1{top:22%;right:-18px;background:#fff;color:#141210;border-radius:13px 13px 13px 3px}
+.poster .pb2{bottom:-22px;left:-14px;background:var(--red);color:#fff;border-radius:13px 13px 3px 13px}
+.hireside .hlist{display:flex;flex-direction:column;gap:14px;margin:26px 0 0}
+.hireside .hcard{padding:20px 22px}
+.hireside .btns{margin-top:24px!important}
+@media(min-width:861px){.poster{position:sticky;top:96px}}
+@media(max-width:860px){.hirebox{grid-template-columns:1fr}.poster{max-width:460px;margin:0 auto 18px}.poster .pb1{right:-6px}.poster .pb2{left:-6px}}
+.hire h2{font-size:clamp(48px,6vw,76px);margin-bottom:16px}
+.hire .big{font-size:20px;max-width:38ch}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.hcard{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hcard h3{font-size:30px}
+.hcard p{color:var(--soft)}
+.hcard.soon{border-style:dashed}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.otw{margin:8px 0 0;display:flex;width:fit-content}}
+
+/* stats */
+.stats{border-bottom:1.5px solid var(--edge);background:var(--card)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{padding:clamp(22px,3vw,36px) 0;display:flex;align-items:baseline;gap:14px}
+.stat+.stat{border-left:1.5px solid var(--edge);padding-left:clamp(18px,3vw,40px)}
+.stat b{font:400 clamp(56px,7vw,96px)/.9 Anton;color:var(--red);font-variant-numeric:tabular-nums}
+.stat .num{display:inline-flex;align-items:flex-start}
+.stat .star{font:400 clamp(30px,3.4vw,46px)/1 Anton;color:var(--red);margin:-2px 0 0 2px}
+.stats .foot{grid-column:1/-1;margin:0;padding:0 0 16px;font-weight:700;font-size:14px;color:var(--soft)}
+.stats .foot .star{color:var(--red);font-weight:900}
+.stat span{font-weight:800;font-size:clamp(15px,1.4vw,18px);max-width:11ch;line-height:1.25}
+@media(max-width:560px){.stat{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 0}.stat+.stat{padding-left:14px}.stat b{font-size:52px}.stat span{font-size:13px}}
+
+/* story crawl */
+.crawl{position:fixed;inset:0;z-index:100;background:#05060b;overflow:hidden;display:none;color:#ffd23f}
+.crawl.on{display:block}
+.crawl canvas{position:absolute;inset:0;width:100%;height:100%}
+.spacedoodles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sd{position:absolute;width:clamp(30px,3.4vw,50px);height:clamp(30px,3.4vw,50px);fill:none;stroke:#ffd23f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transform:rotate(var(--r))}
+.sd:nth-child(3n){stroke:#fff;opacity:.22}
+.crawl.go .sd{animation:drift 40s linear infinite;animation-delay:var(--dl)}
+@keyframes drift{0%{transform:translate(0,0) rotate(var(--r)) scale(1);opacity:0}10%{opacity:.3}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5)) rotate(calc(var(--r) + 180deg)) scale(.85)}90%{opacity:.3}100%{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) + 360deg)) scale(.7);opacity:0}}
+.crawl.still .spacedoodles{display:none}
+@media(max-width:560px){.sd:nth-child(2n){display:none}}
+.crawl .pre{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(20px,2.6vw,30px)/1.4 "Nunito Sans";color:#7fd3c8;opacity:0;padding:24px}
+.crawl .stage{position:absolute;inset:0;perspective:420px;perspective-origin:50% 30%;-webkit-mask-image:linear-gradient(transparent 0%,#000 30%);mask-image:linear-gradient(transparent 0%,#000 30%)}
+.crawl .text{position:absolute;left:50%;bottom:0;width:min(78vw,720px);margin-left:calc(min(78vw,720px)/-2);transform-origin:50% 100%;transform:rotateX(26deg) translateY(100%);font:800 clamp(22px,2.9vw,40px)/1.45 "Nunito Sans";text-align:justify;hyphens:auto}
+.crawl .text h2{font:400 clamp(48px,7vw,96px)/1 Anton;text-align:center;margin:0 0 .25em;color:#ffd23f}
+.crawl .text .ep{text-align:center;font-size:.8em;margin-bottom:.4em;color:#fff3c0}
+.crawl .text p{margin:0 0 1.1em}
+.crawl .skip{position:absolute;right:24px;bottom:22px;z-index:3}
+.crawl .skip button{font:800 15px "Nunito Sans";min-height:44px;padding:0 18px;border-radius:10px;border:2px solid #ffd23f;background:transparent;color:#ffd23f;cursor:pointer}
+.crawl .skip button:hover{background:#ffd23f;color:#141210}
+.crawl.go .pre{animation:pre 4.6s ease forwards}
+.crawl.go .text{animation:crawl 30s linear 4.6s forwards}
+@keyframes pre{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}
+@keyframes crawl{from{transform:rotateX(26deg) translateY(100%)}to{transform:rotateX(26deg) translateY(-48%)}}
+.crawl.fade{transition:opacity .8s;opacity:0}
+.crawl.still .stage{perspective:none;-webkit-mask-image:none;mask-image:none;overflow:auto;display:grid;place-items:center;padding:40px 20px}
+.crawl.still .text{position:static;margin:0;transform:none;width:min(90vw,680px);font-size:20px}
+.crawl.still .pre{display:none}
+.playstory{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #ffd23f;background:#141210;color:#ffd23f;box-shadow:3px 3px 0 #ffd23f;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.playstory:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #ffd23f}
+.playstory:active{transform:translate(3px,3px);box-shadow:none}
+.playstory svg{margin-left:2px}
+nav .story{font:inherit;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px;background:none;border:0;color:inherit;cursor:pointer}
+nav .story:hover{background:color-mix(in srgb,var(--yellow) 30%,transparent)}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  body.ready .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(10deg) scale(.8);animation:slam .55s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i)*40ms)}
+  body.ready .hero .kick,.hero .lede,.hero .sub,.hero .btns{opacity:0;animation:rise .6s cubic-bezier(.2,.9,.3,1) forwards}
+  body.ready body.ready .hero .kick{animation-delay:.1s}body.ready .hero .lede{animation-delay:.6s}body.ready .hero .sub{animation-delay:.75s}body.ready .hero .btns{animation-delay:1.2s}
+  body.ready .tags li{opacity:0;transform:scale(.4) rotate(-8deg);animation:popin .45s cubic-bezier(.2,1.7,.4,1) forwards;animation-delay:calc(.85s + var(--i)*70ms)}
+  body.ready .hero .b{opacity:0;transform:translateY(10px) scale(.9);animation:popin .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:1.5s}
+  body.ready .hero .b:nth-child(2){animation-delay:2.4s}
+  .reveal{opacity:0;translate:0 44px;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.9,.3,1)}
+  .reveal.in{opacity:1;translate:0 0}
+  .shots .reveal:nth-child(2),.years .reveal:nth-child(2){transition-delay:.12s}
+  .shots .reveal:nth-child(3),.years .reveal:nth-child(3){transition-delay:.24s}
+  .years li{transition:opacity .7s ease,translate .8s cubic-bezier(.2,.9,.3,1),transform .2s,box-shadow .2s}
+  .years li:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:5px 5px 0 var(--shadow);border-color:var(--shadow)}
+}
+.hero .thread.quick .b{animation-delay:.05s!important}.hero .thread.quick .b:nth-child(2){animation-delay:.5s!important}
+
+
+/* meme caption cards */
+.mascot{display:table;margin:0 auto;border-collapse:separate}
+.mcap{display:table-caption;caption-side:top;background:#fff;color:#141210;border:3px solid #141210;border-bottom:0;border-radius:12px 12px 0 0;padding:12px 16px;font:800 clamp(17px,1.5vw,22px)/1.25 "Nunito Sans",sans-serif;text-align:left}
+.hero .mascot img{border:3px solid #141210;border-radius:0 0 12px 12px;filter:none!important;box-shadow:10px 10px 0 #141210;background:#fff}
+.hero[data-time=evening] .mcap{border-bottom:3px solid #141210;border-radius:12px;box-shadow:6px 6px 0 #141210;margin-bottom:10px}
+.hero[data-time=evening] .mascot img{border:0;box-shadow:none;background:none;filter:drop-shadow(5px 6px 0 rgba(20,18,16,.35))!important}
+/* hero: 60 text / 40 poster */
+.hero .m-can,.hero .m-zzz{display:none!important}
+@media(min-width:861px){
+  .hero>.wrap{display:flex;flex-direction:column;align-items:stretch}
+  .hero h1{font-size:clamp(64px,9vw,136px);text-align:center;margin:6px 0 0}
+  .hero .kick{text-align:center}
+  .hero .hrow{display:flex;flex-direction:column-reverse;gap:clamp(36px,4vw,56px);margin-top:clamp(18px,2.4vw,30px)}
+  .hero .stage-r{width:100%;justify-self:auto;align-self:center}
+  .hero .hrow>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:start}
+  .hero .hrow>div:first-child .lede{grid-column:1;grid-row:1/3;margin:0}
+  .hero .hrow>div:first-child .sub{grid-column:2;margin-top:0}
+  .hero .hrow>div:first-child .tags,.hero .hrow>div:first-child .btns{grid-column:2}
+}
+.stage-r{position:relative}
+.mascot img{max-height:min(640px,68vh)!important}
+@media(min-width:861px){.hero .mascot img{max-height:max(380px,min(640px,calc(100vh - 440px)))!important}.hero{padding-top:clamp(28px,4vw,56px)!important}}
+.mascot{max-width:min(100%,860px)}
+.stage-r .thread{position:absolute;z-index:3;left:-28px;bottom:72px;align-self:auto;gap:8px}
+.stage-r .thread .b{box-shadow:3px 3px 0 #141210}
+.hero[data-time=morning] .mascot img,.hero[data-time=afternoon] .mascot img,.hero[data-time=night] .mascot img{filter:drop-shadow(10px 10px 0 #141210)}
+@media(max-width:860px){.hero .hrow{display:flex;flex-direction:column-reverse;gap:28px}.mascot img{max-height:min(520px,62vh)!important}.stage-r .thread{left:-6px;bottom:64px}}
+@keyframes slam{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes popin{to{opacity:1;transform:none}}
+
+
+@media(max-width:860px){
+  .pcols,.about,.hrow{grid-template-columns:1fr}
+  .stage-r{justify-self:center}
+  .grid{grid-template-columns:1fr}
+  .grid .card:first-child,.grid .card:last-child{flex-direction:column}
+  .grid .card:first-child img,.grid .card:last-child img{width:100%;border-right:0;border-bottom:1.5px solid var(--edge)}
+  .shots,.years{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  nav a.hide-s,nav .story{display:none}
+  nav a{padding:10px 8px}
+  .logo span{display:none}
+  .rows li{grid-template-columns:1fr}
+  .sm .b,.b{max-width:240px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* 3D me, beside the meme card */
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,30px);width:100%}
+.duo .mascot{margin:0;flex:0 1 auto;min-width:0}
+.vme{position:relative;flex:none;height:min(600px,66vh);aspect-ratio:9/19;margin-bottom:-6px}
+.vme canvas,.vme .vstill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vme .vstill{object-fit:contain;object-position:50% 100%;transition:opacity .6s}
+.vme canvas{opacity:0;transition:opacity .6s;cursor:pointer;touch-action:pan-y}
+/* the 3D canvas is bigger than the figure's box, so raised fists and spread arms are never cropped */
+.vme canvas{inset:auto;left:-50%;top:-16%;width:200%;height:116%;pointer-events:none}.vme{cursor:pointer}
+.vme.live canvas{opacity:1}.vme.live .vstill{opacity:0}
+.vme::after{content:"";position:absolute;left:20%;right:20%;bottom:2px;height:14px;border-radius:50%;background:rgba(0,0,0,.32);filter:blur(5px);z-index:-1}
+.vtap{position:absolute;top:2%;left:-6%;z-index:2;font:800 15px/1.2 "Nunito Sans",sans-serif;background:#fff;color:#141210;border:2.5px solid #141210;border-radius:14px 14px 14px 4px;padding:7px 12px;box-shadow:3px 3px 0 #141210;transform:rotate(-4deg);cursor:pointer;min-height:44px}
+.vtap:hover{background:#ffd23f}.vtap:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.vpop{position:absolute;left:50%;top:18%;z-index:3;font:400 clamp(28px,4vw,46px)/1 Anton,Impact,sans-serif;color:#ffd23f;-webkit-text-stroke:2px #141210;text-shadow:3px 3px 0 #141210;pointer-events:none;opacity:0;transform:translate(-50%,10px) rotate(-6deg)}
+.vpop.on{animation:vpop .9s ease-out}
+@keyframes vpop{0%{opacity:0;transform:translate(-50%,14px) rotate(-6deg) scale(.6)}25%{opacity:1;transform:translate(-50%,0) rotate(-6deg) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px) rotate(-6deg)}}
+@media(max-width:860px){.vme{height:min(440px,60vh)}}
+@media(max-width:560px){.duo{gap:4px}.vme{height:clamp(250px,78vw,380px)}.vtap{font-size:13px;left:-12%;padding:6px 10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="d-sock" viewBox="0 0 48 48"><path d="M18 4h14v20l8 8a6 6 0 0 1-8 9l-14-13z"/><path d="M18 11h14"/></symbol>
+    <symbol id="d-pad" viewBox="0 0 48 48"><path d="M14 14h20a10 10 0 0 1 9 14l-3 8a5 5 0 0 1-8 1l-4-5h-8l-4 5a5 5 0 0 1-8-1l-3-8a10 10 0 0 1 9-14z"/><path d="M14 21v6M11 24h6"/><circle cx="32" cy="22" r="1.5"/><circle cx="35" cy="26" r="1.5"/></symbol>
+    <symbol id="d-wrench" viewBox="0 0 48 48"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6z"/></symbol>
+    <symbol id="d-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></symbol>
+    <symbol id="d-bell" viewBox="0 0 48 48"><path d="M10 18v12M16 14v20M32 14v20M38 18v12M16 24h16"/></symbol>
+    <symbol id="d-chart" viewBox="0 0 48 48"><path d="M6 40h36M12 34V24M20 34V14M28 34V20M36 34V8"/></symbol>
+    <symbol id="d-poster" viewBox="0 0 48 48"><rect x="11" y="5" width="26" height="38" rx="2"/><path d="M16 12h16M16 17h10"/><path d="M16 36l6-8 4 5 3-3 4 6z"/></symbol>
+    <symbol id="d-can" viewBox="0 0 48 48"><path d="M16 9h16l2 4v26l-2 4H16l-2-4V13z"/><path d="M14 18h20M14 32h20M21 6h6"/></symbol>
+    <symbol id="d-fan" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="3"/><path d="M24 21c0-8 4-11 8-10-1 5-4 8-8 10zM27 25c8 0 11 4 10 8-5-1-8-4-10-8zM21 25c-7 4-11 2-12-2 5-2 9-1 12 2z"/></symbol>
+    <symbol id="d-moon" viewBox="0 0 48 48"><path d="M32 8a17 17 0 1 0 8 26A14 14 0 0 1 32 8z"/><path d="M38 12v6M35 15h6"/></symbol>
+    <symbol id="d-code" viewBox="0 0 48 48"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></symbol>
+    <symbol id="d-phone" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 9h6M22 38h4"/></symbol>
+  </defs>
+</svg>
+<div class="crawl" id="crawl" role="dialog" aria-label="The story so far">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="spacedoodles" aria-hidden="true">
+    <svg class="sd" style="left:6%;top:18%;--r:-20deg;--dx:26vw;--dy:40vh;--dl:-0s"><use href="#d-sock"/></svg>
+    <svg class="sd" style="left:86%;top:14%;--r:14deg;--dx:-30vw;--dy:30vh;--dl:-4s"><use href="#d-pad"/></svg>
+    <svg class="sd" style="left:10%;top:70%;--r:25deg;--dx:22vw;--dy:-34vh;--dl:-2s"><use href="#d-wrench"/></svg>
+    <svg class="sd" style="left:90%;top:62%;--r:-10deg;--dx:-26vw;--dy:-28vh;--dl:-6s"><use href="#d-chip"/></svg>
+    <svg class="sd" style="left:4%;top:42%;--r:0deg;--dx:30vw;--dy:10vh;--dl:-1s"><use href="#d-fan"/></svg>
+    <svg class="sd" style="left:80%;top:82%;--r:8deg;--dx:-24vw;--dy:-36vh;--dl:-3s"><use href="#d-poster"/></svg>
+    <svg class="sd" style="left:14%;top:90%;--r:-14deg;--dx:20vw;--dy:-40vh;--dl:-5s"><use href="#d-can"/></svg>
+    <svg class="sd" style="left:92%;top:34%;--r:0deg;--dx:-30vw;--dy:18vh;--dl:-7s"><use href="#d-moon"/></svg>
+    <svg class="sd" style="left:20%;top:8%;--r:10deg;--dx:24vw;--dy:36vh;--dl:-2.5s"><use href="#d-code"/></svg>
+    <svg class="sd" style="left:76%;top:6%;--r:-8deg;--dx:-20vw;--dy:40vh;--dl:-4.5s"><use href="#d-phone"/></svg>
+    <svg class="sd" style="left:2%;top:86%;--r:6deg;--dx:34vw;--dy:-20vh;--dl:-6.5s"><use href="#d-chart"/></svg>
+    <svg class="sd" style="left:95%;top:88%;--r:-18deg;--dx:-34vw;--dy:-24vh;--dl:-1.5s"><use href="#d-bell"/></svg>
+  </div>
+  <div class="pre">2 AM, somewhere in Bengaluru…</div>
+  <div class="stage"><div class="text">
+    <h2>The story so far</h2>
+    <p>It is 2 AM. The Coke Zero has gone warm. One developer opens his laptop and decides to build something instead of sleeping.</p>
+    <p>He built Hardware Heads, a marketplace for repairs and refurbished tech, where trust is earned and never bought.</p>
+    <p>He caught Fit Forecaster grading its own homework, and rebuilt it until it told the truth about the gym.</p>
+    <p>He gave Specimen, a poster shop, a carousel that refused to loop, until it finally did.</p>
+    <p>Then came the games. Pair Pressure, about one kid and a missing sock. Last Call, about a 2 km walk for more beer.</p>
+    <p>Every project taught him something he didn't know the week before. Swift is next. After that, whatever he hasn't tried yet.</p>
+    <p>The laptop fan has asked him to stop. He has not stopped.</p>
+  </div></div>
+  <div class="skip"><button type="button" id="skip">Skip intro</button></div>
+</div>
+<aside class="cornerf" id="cornerf" aria-label="Press F to pay respects">
+  <span class="fwrap"><button type="button" class="fkey" id="fkey" title="Press F to pay respects">F</button><span class="ftoast" id="ftoast" aria-hidden="true"></span></span>
+  <span class="ftext"><b id="fline"></b><span id="fcount" aria-live="polite">Tap the key or press <kbd>F</kbd></span></span>
+  <button type="button" class="fmin" id="fmin" aria-label="Tuck it in" title="Tuck it in"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</aside>
+<button type="button" class="playstory" id="playstory" aria-label="Play the story intro" title="Play the story intro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>V</b><span>Varshyan Suresh</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <button type="button" class="story" id="story">Story</button>
+      <a class="hide-s" href="#frs">FRS Labs</a>
+      <a href="#hire">Hire me</a>
+      <a class="hide-s" href="#about">About</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/varshyan-suresh-490891346/" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="view on" id="home">
+  <section class="hero" id="top" data-time="night">
+    <div class="sky" aria-hidden="true"><svg class="stars" id="hstars"></svg><div class="orb"></div></div>
+    <div class="doodles" aria-hidden="true">
+      <svg class="dd" style="left:4%;top:14%;--r:-14deg;--dl:-0s"><use href="#d-sock"/></svg>
+      <svg class="dd" style="left:88%;top:10%;--r:12deg;--dl:-1.2s"><use href="#d-pad"/></svg>
+      <svg class="dd" style="left:62%;top:6%;--r:-20deg;--dl:-2.1s"><use href="#d-wrench"/></svg>
+      <svg class="dd" style="left:94%;top:48%;--r:8deg;--dl:-0.6s"><use href="#d-chip"/></svg>
+      <svg class="dd" style="left:48%;top:86%;--r:-10deg;--dl:-1.6s"><use href="#d-bell"/></svg>
+      <svg class="dd" style="left:74%;top:62%;--r:6deg;--dl:-2.6s"><use href="#d-chart"/></svg>
+      <svg class="dd" style="left:36%;top:6%;--r:10deg;--dl:-0.9s"><use href="#d-poster"/></svg>
+      <svg class="dd" style="left:84%;top:84%;--r:-8deg;--dl:-3.1s"><use href="#d-can"/></svg>
+      <svg class="dd" style="left:57%;top:40%;--r:0deg;--dl:-1.9s"><use href="#d-fan"/></svg>
+      <svg class="dd" style="left:22%;top:90%;--r:-6deg;--dl:-2.4s"><use href="#d-moon"/></svg>
+      <svg class="dd" style="left:3%;top:62%;--r:-8deg;--dl:-0.3s"><use href="#d-code"/></svg>
+      <svg class="dd" style="left:68%;top:90%;--r:14deg;--dl:-1.4s"><use href="#d-phone"/></svg>
+    </div>
+    <div class="wrap">
+      <p class="kick"><span id="greet">Hey.</span> Developer, Bengaluru <a class="otw" href="#hire"><i></i>Open to work and freelance</a></p>
+      <h1>Varshyan Suresh</h1>
+      <div class="hrow">
+        <div>
+          <p class="lede">I'll try anything with a computer.</p>
+          <p class="sub">Web apps, mobile apps, games and ML. Hands on, from front end to back end, and always learning something new.</p>
+          <ul class="tags" aria-label="What I work with">
+            <li>Next.js</li><li>React</li><li>Supabase</li><li>Python</li><li>Flutter</li><li>Unity</li><li>ML</li>
+          </ul>
+          <div class="btns">
+            <a class="btn" href="#work">See my work</a>
+            <a class="btn ghost" href="/game/">Play a day with me</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/varshyan-suresh-490891346/" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </div>
+        <div class="stage-r">
+          <div class="duo">
+          <figure class="mascot">
+            <figcaption class="mcap" id="mcap"></figcaption>
+            <img src="covers/hammy.webp" alt="The mascot: a hamster in a cap and headphones, lifting belt on, standing at a loaded barbell" width="640" height="590">
+            <svg class="m-can" viewBox="0 0 40 70" aria-hidden="true"><g stroke="#141210" stroke-width="3"><rect x="5" y="6" width="30" height="60" rx="6" fill="#1b1b1d"/><rect x="5" y="26" width="30" height="12" fill="#e0262d" stroke-width="0"/><rect x="10" y="2" width="20" height="6" rx="2" fill="#aab2bb"/></g></svg>
+            <svg class="m-zzz" viewBox="0 0 60 60" aria-hidden="true" font-family="Anton,Impact,sans-serif" fill="#f6f0e4"><text x="2" y="56" font-size="22">z</text><text x="20" y="36" font-size="17">z</text><text x="36" y="18" font-size="13">z</text></svg>
+          </figure>
+          <div class="vme" id="vme">
+            <img class="vstill" src="covers/v-still.webp" alt="Varshyan in 3D: curly hair, glasses, tattooed forearms, black tee, baggy black joggers and red-and-white high-tops" width="470" height="1040">
+            <canvas id="vcan" aria-hidden="true"></canvas>
+            <button class="vtap" id="vtap" type="button">Tap me. I flex.</button>
+            <span class="vpop" id="vpop" aria-hidden="true">FLEX!</span>
+          </div>
+          </div>
+          <div class="times" role="group" aria-label="Change the time of day">
+            <button type="button" data-t="morning">Morning</button><button type="button" data-t="afternoon">Afternoon</button><button type="button" data-t="evening">Evening</button><button type="button" data-t="night">Night</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="In numbers">
+    <div class="wrap">
+      <div class="stat"><span class="num"><b data-n="6">6</b><sup class="star">*</sup></span><span>projects built</span></div>
+      <div class="stat"><b data-n="2">2</b><span>games made</span></div>
+      <div class="stat"><b data-n="1">1</b><span>very tired laptop fan</span></div>
+      <p class="foot"><span class="star">*</span> and counting. Swift apps are next.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="head reveal"><h2>Work</h2>
+      <div class="thread">
+        <p class="b"><small>You</small>Wait, you built all of these?</p>
+        <p class="b"><small>Me</small>I'm a machine that turns Coke Zero into code.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap frs" id="frs">
+    <div class="fhead reveal">
+      <div>
+        <h2>FRS Labs</h2>
+        <p class="big">Three internships at FRS Labs, three very different jobs. FRS builds identity, fraud and privacy products.</p>
+        <a class="btn ghost" href="https://www.frslabs.com" target="_blank" rel="noopener">Visit frslabs.com</a>
+      </div>
+      <div class="thread">
+        <p class="b"><small>Friend</small>So what do you build at FRS?</p>
+        <p class="b"><small>Me</small>Can't say much. NDA.</p>
+      </div>
+    </div>
+    <ol class="years">
+      <li class="reveal"><span class="yr">2024</span><h3>Polymorphic encryption</h3><p>Year one: a tokenisation project that encrypts personal data so it can be stored and used without exposing the real values.</p><p class="st">Python, MySQL, HTML/CSS</p></li>
+      <li class="reveal"><span class="yr">2025</span><h3>Back end</h3><p>Year two: back-end work on a data-extraction tool that reads Indian identity documents, from product research to building it.</p><p class="st">Python, back end</p></li>
+      <li class="reveal"><span class="yr">2026</span><h3>Front end and analytics</h3><p>Year three: front end and analytics across the products. Most of it is under NDA, so here are three screens.</p><p class="st">Next.js, React, Python</p></li>
+    </ol>
+    <div class="shots">
+      <figure class="reveal"><img src="covers/frs.webp" alt="The FRS Labs website home page" width="1200" height="900"><figcaption>frslabs.com</figcaption></figure>
+      <figure class="reveal"><img src="covers/kyc.webp" alt="Three KYC verification screens on phones, in Hindi" width="1200" height="900"><figcaption>KYC flow screens</figcaption></figure>
+      <figure class="reveal"><img src="covers/kyzo.webp" alt="Kyzo wallet home screen in a light and a dark theme" width="1200" height="900"><figcaption>Kyzo wallet redesign</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap hire" id="hire">
+    <div class="hirebox">
+      <figure class="poster">
+        <img src="covers/sam-big.webp" alt="James Montgomery Flagg's 1917 Uncle Sam poster, pointing straight at you: I want you" width="742" height="988" loading="lazy">
+      </figure>
+      <div class="hireside">
+        <h2>Open to work</h2>
+        <p class="big">I'm looking for full-time roles and taking on freelance projects. If it runs on a computer, I'm keen.</p>
+        <div class="hlist">
+          <div class="hcard">
+            <h3>Roles</h3>
+            <p>Full stack, front end or game development. Product teams, game studios, creative studios and big firms.</p>
+          </div>
+          <div class="hcard">
+            <h3>Freelance</h3>
+            <p>Websites, web apps, dashboards, Shopify fixes and Meta Pixel setup. Quick fixes or full builds.</p>
+          </div>
+          <div class="hcard soon">
+            <span class="pill wip">Coming soon</span>
+            <h3>Swift apps</h3>
+            <p>I'm learning Swift and SwiftUI and building my first iOS apps. They'll land here next.</p>
+          </div>
+        </div>
+    <div class="btns" style="margin-top:28px">
+      <a class="btn" href="https://www.linkedin.com/in/varshyan-suresh-490891346" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/varshyan-suresh-490891346/" target="_blank" rel="noopener">Resume</a>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap about" id="about">
+    <div class="reveal">
+      <h2>About</h2>
+      <p class="big">I'm a Computer Science student at IIITDM Jabalpur, graduating in 2027. I intern at FRS Labs in Bengaluru, and in my own time I build products and games. When I'm not coding, I lift heavy.</p>
+      <div class="thread" style="margin-bottom:26px">
+        <p class="b"><small>Gym bro</small>Friends don't let friends skip leg day.</p>
+        <p class="b"><small>Me</small>Never. I skip sleep instead.</p>
+      </div>
+      <div class="btns">
+        <a class="btn ghost" href="https://www.linkedin.com/in/varshyan-suresh-490891346/" target="_blank" rel="noopener">Read my resume</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="label">Experience</p>
+      <ul class="rows" id="jobs"></ul>
+      <p class="label">Toolbox</p>
+      <ul class="rows" id="tools"></ul>
+    </div>
+  </section>
+</div>
+
+<div class="view wrap pv" id="project" aria-live="polite"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.linkedin.com/in/varshyan-suresh-490891346/" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/Bigpoppa2077" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/varshyan-suresh-490891346" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <span class="quip" id="quip"></span>
+    <p class="credits">Pictures up top: the US Public Health Service poster Plenty of Sleep (1940s), Bernardo Strozzi's The Cook, Albrecht Dürer's Melencolia I (The Met) and James Montgomery Flagg's I Want You (1917), all public domain via Wikimedia Commons. Gym hamster from instagr.ai's viral AI video. The 3D me's neck tattoo is based on “Honey badger Barking” by NeueGeschichte, Wikimedia Commons, CC BY 4.0.</p>
+  </div>
+</footer>
+
+<script>
+{
+const P = [
+  {id:"hardware-heads", img:"hh", title:"Hardware Heads", cat:"Products", status:"Demo live",
+   line:"Fix it. Flip it. Trust it. Repair shops with real reviews, and refurbished tech that's actually been checked.",
+   role:"Product, design and full stack", stack:"Next.js 16, Supabase, Tailwind CSS 4",
+   did:["Repair requests, quotes and a job tracker that the customer and the shop both see.","Refurbished listings graded A to C, with offers, chat and a confirmed handover.","Trust levels earned from ID checks, finished jobs and reviews that only real deals can leave."],
+   chat:[["Seller","Like new, bro. Barely used."],["Hardware Heads","Cool. What's your trust level?"]], links:[]},
+  {id:"fit-forecaster", img:"fit", title:"Fit Forecaster", cat:"Products", status:"Live",
+   line:"Finds the quietest time to train, close to when you wanted to go.",
+   role:"Solo rebuild of a group project", stack:"Python, XGBoost, scikit-learn, FastAPI, Flutter",
+   did:["Found that version 1's score of 0.91 came from testing on data it had already seen.","Rebuilt the models and tested them on days they had never seen. They're off by 1.9 people on average.","Shipped a Flutter app, a FastAPI server and a website that explains the models."],
+   chat:[["Version 1","R² of 0.91. We're geniuses."],["Version 2","It was grading its own homework."]],
+   links:[["Visit the site","https://fit-forecaster.vercel.app"],["Try the app","https://fit-forecaster.vercel.app/app/"],["Code","https://github.com/Bigpoppa2077/fit_forecaster_upgrade"]]},
+  {id:"specimen", img:"spec", title:"Specimen", cat:"Products", status:"Prototype", wip:true,
+   line:"A poster shop with a 3D carousel, built from a Figma design.",
+   role:"Front end, from Figma to code", stack:"React, Vite, Tailwind CSS 4, Swiper",
+   did:["A looping 3D carousel that blurs the posters around the one in focus, driven by wheel, drag or keys.","An index grid, product pages, a bag and search, matched to the Figma file at five screen sizes.","The carousel turns from a sideways fan into a vertical stack on smaller screens."],
+   chat:[["Swiper docs","Loop mode just works."],["Me","Take one down, patch it around, 127 little bugs in the code."]], links:[],
+   hard:{title:"The hard part: a loop that wouldn't loop",
+     intro:"Getting the carousel to loop forever turned out to be four bugs stacked on top of each other.",
+     steps:["Rewind mode jumped back to the start, but made no copies of the posters, so the last one had an empty gap beside it.",
+            "Real loop mode then opened on the wrong poster, because I'd used the wrong setting for auto-sized slides. Swiper's docs had the right one.",
+            "The real culprit: the scroll wheel handed control back to the page at the last poster, so it never wrapped. My tests used the arrow buttons, which skip that code, so they passed while trackpads were stuck the whole time.",
+            "Free scrolling caused a race on load and sometimes started on poster 9. I now let the layout settle, measure it a few times, and only then switch free scrolling on."],
+     lesson:"Lesson: test the way people actually use it, not the way that's easiest to test."}},
+  {id:"pair-pressure", img:"pair", title:"Pair Pressure", cat:"Games", status:"Coming to itch.io", wip:true,
+   line:"A 3D comic platformer about one kid and seven missing socks.",
+   role:"Solo game", stack:"Unity 6.3, URP, C#",
+   did:["Four levels, from Pillow Beach to The Big Clothesline.","Toon and ink-outline shaders, comic cutscenes and a HUD that fits any screen.","Runs in the browser and on Windows, with gamepad, keyboard and mouse."],
+   chat:[["Mum","Where is the other sock?"],["Rez","Working on it."]], links:[]},
+  {id:"last-call", img:"last", title:"Last Call", cat:"Games", status:"In development", wip:true,
+   line:"It's 2 AM, the beer is gone, and Josh has to walk to the 24-hour store.",
+   role:"Solo game: story, design and build", stack:"Unity, C#",
+   did:["My own story and characters: Hal, Abe, John and Josh.","Random encounters and side quests along a 2 km walk.","Dark, funny and paced like a short film."],
+   chat:[["John","Guys. We're out."],["Josh","Fine. I'll walk."]], links:[]},
+  {id:"meta-pixel", img:"meta", title:"Meta Pixel Fix", cat:"Freelance", year:"2025", status:"Done",
+   line:"A Shopify store's sales weren't reaching Meta, so its ads couldn't learn. I fixed that.",
+   role:"Freelance for GalleryByTheWorkshop, Jabalpur", stack:"Shopify, Meta Pixel",
+   did:["Found that the store wasn't sending its page views, add-to-carts and purchases to Meta properly.","Fixed the Meta Pixel setup on Shopify and checked that every event registered.","With sales showing up, Meta could learn from them and push the store's ads further."],
+   chat:[["Meta","Nobody's buying anything?"],["Me","They are. You just weren't told."]], links:[]}
+];
+const JOBS = [
+  ["Jun 2026 – now","FRS Labs, Bengaluru","Intern: front end and analytics"],
+  ["Aug 2025 – now","SAPIEN","Developer"],
+  ["Jan – May 2026","IIITDM Jabalpur Fusion","Lead, app development"],
+  ["Sep 2025","GalleryByTheWorkshop, Jabalpur","Freelance: Shopify and Meta ads"],
+  ["May – Sep 2025","FRS Labs, Bengaluru","Intern: back end for ID document extraction"],
+  ["Sep – Dec 2024","Regals Consultancy, Dubai","Freelance: a law firm's website"],
+  ["2023 – 2024","IIITDMJ Racing","Social media, business and powertrain"],
+  ["May – Jul 2024","FRS Labs, Bengaluru","Intern: polymorphic encryption"]
+];
+const TOOLS = [
+  ["Front end","React, Next.js, TypeScript, Tailwind CSS, Chakra UI, Flutter"],
+  ["Back end","Supabase, Node.js, FastAPI, Firebase, SQL, MongoDB"],
+  ["ML","Python, pandas, scikit-learn, XGBoost"],
+  ["Games","Unity, C#, shaders, animation"],
+  ["Design","Figma, design systems, prototyping"]
+];
+const QUIPS = ["It works on my machine.","There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors.","Built on a laptop that needs a dust clean.","No socks were paired in the making of this site.","Powered by Coke Zero and too much thermal paste.","It's always the PSU.","Deadlifts in the morning, deploys at night.","Spotter needed for this pull request."];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cover = p => `covers/${p.img}.webp`;
+const thread = (c, sm) => `<div class="thread${sm ? " sm" : ""}">${c.map(([w,t]) => `<p class="b"><small>${esc(w)}</small>${esc(t)}</p>`).join("")}</div>`;
+
+$("#quip").textContent = QUIPS[Math.floor(Math.random()*QUIPS.length)];
+$("#jobs").innerHTML = JOBS.map(([d,w,r]) => `<li><span class="d">${esc(d)}</span><div>${esc(w)}<span class="s">${esc(r)}</span></div></li>`).join("");
+$("#tools").innerHTML = TOOLS.map(([d,t]) => `<li><span class="d">${esc(d)}</span><div>${esc(t)}</div></li>`).join("");
+
+function renderGrid(){
+  const list = P;
+  $("#grid").innerHTML = list.map(p => `
+    <a class="card" href="#${p.id}">
+      <img src="${cover(p)}" alt="${esc(p.title)} cover" width="1200" height="900">
+      <div class="cb">
+        <div class="meta"><span>${esc(p.cat)}</span><span class="pill${p.wip ? " wip" : ""}">${esc(p.status)}</span></div>
+        <h3>${esc(p.title)}</h3>
+        <p class="l">${esc(p.line)}</p>
+        ${thread(p.chat, true)}
+      </div>
+    </a>`).join("");
+}
+
+function renderProject(p){
+  const i = P.indexOf(p), prev = P[(i-1+P.length)%P.length], next = P[(i+1)%P.length];
+  $("#project").innerHTML = `
+    <a class="back" href="#work">‹ All work</a>
+    <div class="cover"><img src="${cover(p)}" alt="${esc(p.title)} cover"></div>
+    <div class="pcols">
+      <div>
+        <h1>${esc(p.title)}</h1>
+        <p class="lead">${esc(p.line)}</p>
+        <dl><dt>Role</dt><dd>${esc(p.role)}</dd><dt>Built with</dt><dd>${esc(p.stack)}</dd><dt>Status</dt><dd>${esc(p.status)}</dd><dt>Year</dt><dd>${p.year || "2026"}</dd></dl>
+      </div>
+      <div>
+        <p class="label">What I did</p>
+        <ul class="did">${p.did.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+        ${thread(p.chat)}
+        ${p.hard ? `<div class="hard"><h2>${esc(p.hard.title)}</h2><p>${esc(p.hard.intro)}</p><ol>${p.hard.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="lesson">${esc(p.hard.lesson)}</p></div>` : ""}
+        ${p.links.length ? `<div class="btns" style="margin-top:28px">${p.links.map(([t,u],k) => `<a class="btn${k ? " ghost" : ""}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}
+      </div>
+    </div>
+    <nav class="pn" aria-label="More projects"><a href="#${prev.id}"><small>‹ Previous</small><b>${esc(prev.title)}</b></a><a href="#${next.id}"><small>Next ›</small><b>${esc(next.title)}</b></a></nav>`;
+}
+
+function route(){
+  const h = location.hash.slice(1);
+  const p = P.find(x => x.id === h);
+  $("#home").classList.toggle("on", !p);
+  $("#project").classList.toggle("on", !!p);
+  if (p){ renderProject(p); document.title = p.title + " · Varshyan Suresh"; scrollTo(0,0); }
+  else { document.title = "Varshyan Suresh · Work"; const t = h && document.getElementById(h); if (t) t.scrollIntoView(); }
+}
+addEventListener("hashchange", route);
+renderGrid(); route();
+
+/* hero letters */
+const h = document.querySelector(".hero h1");
+const name = h.textContent;
+h.setAttribute("aria-label", name);
+let k = 0;
+h.innerHTML = name.split(" ").map(w => `<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...w].map(c => `<span class="ch" style="--i:${k++}">${esc(c)}</span>`).join("")}</span>`).join(" ");
+document.querySelectorAll(".tags li").forEach((li,i) => li.style.setProperty("--i", i));
+
+/* story crawl */
+const cr = document.getElementById("crawl"), cv = document.getElementById("stars");
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let stars = [], raf = 0, endT = 0;
+function sizeStars(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; stars = Array.from({length:Math.round(innerWidth*innerHeight/2600)}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*1.4+.3, t:Math.random()*6})); }
+function drawStars(t){ const c = cv.getContext("2d"); c.clearRect(0,0,cv.width,cv.height); for (const s of stars){ c.globalAlpha = .45 + .55*Math.abs(Math.sin(t/900 + s.t)); c.fillStyle = "#fff"; c.beginPath(); c.arc(s.x, s.y, s.r*devicePixelRatio, 0, 6.3); c.fill(); } raf = requestAnimationFrame(drawStars); }
+function closeCrawl(){ clearTimeout(endT); cr.classList.add("fade"); setTimeout(() => { cr.classList.remove("on","go","fade","still"); cancelAnimationFrame(raf); document.body.style.overflow = ""; document.body.classList.add("ready"); }, still ? 0 : 800); }
+function openCrawl(force){
+  document.body.classList.remove("ready"); document.body.style.overflow = "hidden";
+  const calm = still && force !== true;
+  cr.classList.remove("go","fade","still"); cr.classList.add("on"); if (calm) cr.classList.add("still");
+  sizeStars(); cancelAnimationFrame(raf); raf = requestAnimationFrame(drawStars);
+  void cr.offsetWidth; if (!calm){ cr.classList.add("go"); clearTimeout(endT); endT = setTimeout(closeCrawl, 35500); }
+  document.getElementById("skip").focus({preventScroll:true});
+}
+document.getElementById("skip").onclick = closeCrawl;
+document.getElementById("story").onclick = () => openCrawl(true);
+document.getElementById("playstory").onclick = () => openCrawl(true);
+addEventListener("keydown", e => { if (e.key === "Escape" && cr.classList.contains("on")) closeCrawl(); });
+addEventListener("resize", () => { if (cr.classList.contains("on")) sizeStars(); });
+if (P.some(x => "#" + x.id === location.hash)) document.body.classList.add("ready"); else openCrawl();
+
+/* time of day */
+{
+  const hero = document.getElementById("top");
+  const T = {
+    morning:{hi:"Good morning.", img:"covers/m-morning.webp", alt:"A 1940s US health poster of a man sound asleep: Plenty of sleep keeps him on the job", cap:"When your alarm hasn\u2019t gone off yet but the amount of sleep you\u2019re getting is suspicious"},
+    afternoon:{hi:"Good afternoon.", img:"covers/m-afternoon.webp", alt:"Leonardo da Vinci's The Last Supper: a long table crowded with diners", cap:"When you make one Maggi and the whole flat shows up"},
+    evening:{hi:"Good evening.", img:"covers/hammy.webp", alt:"The mascot: a hamster in a cap and headphones, lifting belt on, standing at a loaded barbell", cap:"Pre-workout: one scoop. Me: too many scoops."},
+    night:{hi:"Still up?", img:"covers/m-night.webp", alt:"Albrecht D\u00fcrer's engraving Melencolia I: a winged figure slumped in thought among tools", cap:"1st rule of programming: if it works, don\u2019t touch it"}
+  };
+  const h = new Date().getHours();
+  const now = h >= 5 && h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+  const stars = document.getElementById("hstars");
+  stars.innerHTML = Array.from({length:70}, () => `<circle cx="${(Math.random()*100).toFixed(1)}%" cy="${(Math.random()*100).toFixed(1)}%" r="${(Math.random()*1.3+.4).toFixed(2)}" fill="#fff" opacity="${(Math.random()*.6+.3).toFixed(2)}"/>`).join("");
+  function setTime(t){
+    hero.dataset.time = t;
+    document.getElementById("greet").textContent = T[t].hi;
+    const mi = document.querySelector(".mascot img"); if (!mi.src.endsWith(T[t].img)) { mi.src = T[t].img; mi.alt = T[t].alt; }
+    document.getElementById("mcap").textContent = T[t].cap;
+    document.querySelectorAll(".times button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  }
+  document.querySelector(".times").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTime(b.dataset.t); });
+  setTime(now);
+}
+
+/* press F */
+{
+  const FL = ["F to pray I land a job.","F for every \u201cwe'll get back to you\u201d.","F for my application, last seen in an ATS.","F for the cover letter nobody read."];
+  const cf = document.getElementById("cornerf"), fkey = document.getElementById("fkey"), ft = document.getElementById("ftoast");
+  const line = "Press F in hopes of a new gig.";
+  document.getElementById("fline").textContent = line;
+  let fn = 0, tt, mode = "auto", hov = false;
+  try { const m = localStorage.getItem("vs-f"); if (m === "min" || m === "max") mode = m; } catch(e){}
+  const apply = open => { cf.classList.toggle("tucked", !open); document.getElementById("fmin").setAttribute("aria-label", open ? "Tuck it in" : "Show the full card"); };
+  let autoOpen = true; setTimeout(() => { autoOpen = false; if (mode === "auto" && !hov) apply(false); }, 9000);
+  apply(mode !== "min");
+  cf.addEventListener("mouseenter", () => { hov = true; if (mode === "auto") apply(true); });
+  cf.addEventListener("mouseleave", () => { hov = false; if (mode === "auto" && !autoOpen) apply(false); });
+  document.getElementById("fmin").onclick = () => { const open = cf.classList.contains("tucked"); mode = open ? "max" : "min"; try { localStorage.setItem("vs-f", mode); } catch(e){} apply(open); };
+  fkey.onclick = () => {
+    fn++;
+    document.getElementById("fcount").textContent = fn < 10 ? `Hopes sent: ${fn}` : `${fn} hopes sent. HR has been notified.`;
+    ft.textContent = (cf.classList.contains("tucked") || innerWidth <= 640 ? line + " " : "") + (fn > 1 ? `Hopes sent \u00d7${fn}` : "Hope sent.");
+    ft.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => ft.classList.remove("on"), 4000);
+    fkey.classList.add("hit"); setTimeout(() => fkey.classList.remove("hit"), 90);
+  };
+  addEventListener("keydown", e => {
+    if (e.key.toLowerCase() !== "f" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+    if (document.getElementById("crawl").classList.contains("on")) return;
+    fkey.click();
+  });
+}
+
+/* count up */
+const nums = document.querySelectorAll(".stat b");
+function countUp(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  nums.forEach(n => { const to = +n.dataset.n, t0 = performance.now(); n.textContent = "0";
+    const step = t => { const p = Math.min(1,(t - t0)/1100); n.textContent = Math.round(to*(1 - Math.pow(1-p,3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
+}
+const sio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && document.body.classList.contains("ready")){ countUp(); sio.disconnect(); } }, {threshold:.6});
+sio.observe(document.querySelector(".stats"));
+new MutationObserver(() => { if (document.body.classList.contains("ready")){ sio.disconnect(); sio.observe(document.querySelector(".stats")); } }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+const watch = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+watch();
+addEventListener("hashchange", () => setTimeout(watch, 50));
+
+
+}
+</script>
+<script type="module">
+/* 3D me in the hero: loads after the page, draws only while on screen, falls back to the still */
+{
+  const box = document.getElementById("vme"), can = document.getElementById("vcan"), tap = document.getElementById("vtap"), pop = document.getElementById("vpop");
+  const hero = document.getElementById("top");
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const net = navigator.connection || {};
+  const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+  let flex = () => { pop.classList.remove("on"); void pop.offsetWidth; pop.classList.add("on"); };
+  tap.addEventListener("click", () => flex());
+  document.getElementById("fkey")?.addEventListener("click", () => flex());
+  const go = gl && !reduce && !net.saveData && !/(^|-)2g/.test(net.effectiveType || "");
+  const later = f => ("requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 1200));
+  if (go) addEventListener("load", () => later(start), { once: true });
+
+  async function start() {
+    try {
+      const [THREE, { GLTFLoader }] = await Promise.all([
+        import("three"), import("three/addons/loaders/GLTFLoader.js")]);
+      const txt = (await (await fetch("models/v-glb.txt")).text()).trim();
+      const bin = Uint8Array.fromBase64 ? Uint8Array.fromBase64(txt) : Uint8Array.from(atob(txt), c => c.charCodeAt(0));
+      const g = await new Promise((ok, no) => new GLTFLoader().parse(bin.buffer, "", ok, no));
+
+      const small = innerWidth < 700;
+      const r = new THREE.WebGLRenderer({ canvas: can, alpha: true, antialias: true, powerPreference: "low-power" });
+      r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+      r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+      const scene = new THREE.Scene();
+      const hemi = new THREE.HemisphereLight(0xdfe6ff, 0x2a2420, 0.35);
+      const key = new THREE.DirectionalLight(0xfff1e0, 1.7); key.position.set(-1.8, 3.2, 2.4);
+      const rim = new THREE.DirectionalLight(0xcfdcff, 1.1); rim.position.set(2, 2.4, -2.2);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(1.6, 1, 2.6);
+      const amb = new THREE.AmbientLight(0xffffff, 1.1);
+      scene.add(hemi, key, rim, fill, amb);
+      const cam = new THREE.PerspectiveCamera(24, 9 / 19, 0.1, 30);
+
+      const me = g.scene; scene.add(me);
+      me.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+      /* same look as the game's comic mode and the sticker cards: 3-tone toon shading + ink outline */
+      const ramp = new THREE.DataTexture(new Uint8Array([95, 175, 255]), 3, 1, THREE.RedFormat);
+      ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+      const ink = new THREE.MeshBasicMaterial({ color: 0x141210, side: THREE.BackSide });
+      ink.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed += normal * 0.012;"); };
+      const toon = {}, hull = [];
+      me.traverse(o => {
+        if (!o.isSkinnedMesh) return;
+        const w = o.material, n = w.name || "";
+        o.material = toon[n] = toon[n] || new THREE.MeshToonMaterial({ color: w.color.clone(), map: w.map || null, gradientMap: ramp, ...(w.normalMap ? { normalMap: w.normalMap, normalScale: w.normalScale.clone() } : {}),
+          transparent: w.transparent, opacity: w.opacity, alphaTest: w.alphaTest, side: w.side, depthWrite: w.depthWrite });
+        if (!/Eye|Brow|Tattoo|Glasses|Silver/.test(n)) hull.push(o);
+      });
+      for (const o of hull) { const h = new THREE.SkinnedMesh(o.geometry, ink); h.bind(o.skeleton, o.bindMatrix); h.frustumCulled = false; o.parent.add(h); }
+      /* proper fists while flexing (the clips leave the hands half-open), and hands sized to the arms */
+      const FQ = [];
+      for (const sd of ["l", "r"]) {
+        for (const f of ["index", "middle", "ring", "pinky"]) [0.9, 1.3, 1].forEach((v, k) => FQ.push([me.getObjectByName(`${f}_0${k + 1}_${sd}`), new THREE.Quaternion().setFromEuler(new THREE.Euler(v, 0, 0))]));
+        const tz = sd === "r" ? 0.8 : -0.8;
+        [1, 0.8, 0.6].forEach((m, k) => FQ.push([me.getObjectByName(`thumb_0${k + 1}_${sd}`), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, tz * m))]));
+      }
+      const HANDS = ["handL", "handR"].map(n => me.getObjectByName(n)).filter(Boolean);
+      const fists = on => {
+        HANDS.forEach(h => h.scale.setScalar(1.28));
+        for (const [b, q] of FQ) { if (!b) continue;
+          if (b.userData.fq && b.quaternion.equals(b.userData.fq)) b.quaternion.copy(b.userData.base);
+          if (!on) { b.userData.fq = null; continue; }
+          b.userData.base = (b.userData.base || new THREE.Quaternion()).copy(b.quaternion); b.quaternion.multiply(q);
+          b.userData.fq = (b.userData.fq || new THREE.Quaternion()).copy(b.quaternion); }
+      };
+      const mixer = new THREE.AnimationMixer(me), A = {};
+      for (const c of g.animations) A[c.name] = mixer.clipAction(c);
+      let cur = A.Idle; cur.play();
+      const play = (name, fade = 0.25) => {
+        const a = A[name]; if (!a || a === cur) return;
+        const once = name !== "Idle";
+        a.reset(); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, 1); a.clampWhenFinished = true;
+        a.crossFadeFrom(cur, fade, false); a.play(); cur = a;
+      };
+      mixer.addEventListener("finished", () => play("Idle", 0.35));
+      const FL = ["Flex", "FlexLat", "FlexMost"]; let fi = 0, last = 0;
+      flex = () => { pop.classList.remove("on"); void pop.offsetWidth; pop.classList.add("on"); play(FL[fi++ % 3], 0.2); last = clock.elapsedTime; };
+
+      /* light and habits follow the hero's time of day */
+      const LOOK = {
+        morning:   { key: 0xffd9b0, k: 1.8, rim: 0xffe7cf, rm: 0.9, hemi: 0.45, habit: "Shrug", every: 9 },
+        afternoon: { key: 0xffffff, k: 2.0, rim: 0xd6ecff, rm: 1.0, hemi: 0.55, habit: "Talk", every: 9 },
+        evening:   { key: 0xffb27a, k: 1.8, rim: 0xb9a3ff, rm: 1.5, hemi: 0.35, habit: "flex", every: 7 },
+        night:     { key: 0xc9d6ff, k: 1.3, rim: 0x8fb4ff, rm: 1.7, hemi: 0.25, habit: null, every: 0 }
+      };
+      let look = LOOK.night;
+      const setLook = () => { look = LOOK[hero.dataset.time] || LOOK.night;
+        key.color.set(look.key); key.intensity = look.k; rim.color.set(look.rim); rim.intensity = look.rm; hemi.intensity = look.hemi; last = clock.elapsedTime; };
+      new MutationObserver(setLook).observe(hero, { attributes: true, attributeFilter: ["data-time"] });
+
+      /* framing: the whole of me, feet on the bottom edge */
+      const fit = () => {
+        const w = can.clientWidth, h = can.clientHeight; if (!w || !h) return;
+        r.setSize(w, h, false); cam.aspect = w / h;
+        /* same size of me as before: the box shows 2.12 m, the canvas is taller by the overhang on top */
+        const H = 2.12 * h / box.clientHeight, cy = -0.06 + H / 2, d = (H / 2) / Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+        cam.position.set(0, cy + 0.02, d); cam.lookAt(0, cy, 0); cam.updateProjectionMatrix();
+      };
+      new ResizeObserver(fit).observe(box); new ResizeObserver(fit).observe(can);
+
+      /* turn a little toward the pointer */
+      let want = -0.32, yaw = -0.32;
+      addEventListener("pointermove", e => { want = -0.32 + (e.clientX / innerWidth - 0.5) * 0.7; }, { passive: true });
+      box.addEventListener("click", e => { if (!(e.target.closest && e.target.closest("#vtap"))) flex(); });
+
+      const clock = new THREE.Clock();
+      let seen = true, raf = 0;
+      const tick = () => {
+        raf = 0; if (!seen || document.hidden) return;
+        const dt = Math.min(clock.getDelta(), 0.05);
+        yaw += (want - yaw) * Math.min(1, dt * 3); me.rotation.y = yaw;
+        if (look.habit && cur === A.Idle && clock.elapsedTime - last > look.every) {
+          last = clock.elapsedTime; look.habit === "flex" ? flex() : play(look.habit, 0.3);
+        }
+        mixer.update(dt); fists(/Flex/.test(cur.getClip().name)); r.render(scene, cam); raf = requestAnimationFrame(tick);
+      };
+      const wake = () => { if (!raf && seen && !document.hidden) { clock.getDelta(); raf = requestAnimationFrame(tick); } };
+      new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); wake(); }).observe(box);
+      document.addEventListener("visibilitychange", wake);
+      setLook(); fit(); mixer.update(0); fists(false); r.render(scene, cam);
+      box.classList.add("live"); wake();
+    } catch (e) { console.warn("3D me stayed a picture:", e); }
+  }
+}
+</script>
+</body>
+</html>

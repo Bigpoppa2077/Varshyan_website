@@ -1,0 +1,22 @@
+Credit lines for Gym Equipment (CC BY 4.0). Copy the lines for the models you use.
+
+"Power Rack" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Treadmill" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Bench Press" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Adjustable Bench" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Dumbbell Rack" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Kettlebell Rack" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Cable Crossover" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Lat Pulldown" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Leg Press" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Rowing Machine" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Spin Bike" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Elliptical Trainer" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Heavy Bag Stand" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Training Set" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+
+If you use the whole pack, one line is enough:
+"Gym Equipment" by vinish.dev (https://vinish.dev/free-3d-models/gym-equipment/), CC BY 4.0
+
+Used in "A day with V": all 14 models, simplified and texture-compressed for the web; the power-rack plates are recoloured dark iron.
+Licence: https://creativecommons.org/licenses/by/4.0/

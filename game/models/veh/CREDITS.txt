@@ -1,0 +1,5 @@
+Vehicles (all CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Simplified, resized and recoloured for this game.
+- car-race.txt: "Porsche 911 GT3" by ChevroletSS, https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792
+- car-suv.txt: "Old Classic Off-Road SUV" by egor_sherbakov123, https://sketchfab.com/3d-models/old-classic-off-road-suv-f520440a5858421894ffc2db2d590624
+- moto-bobber1.txt: "Harley-Davidson Custom Vintage Chopper Bobber" by Tulio Portela, https://sketchfab.com/3d-models/harley-davidson-custom-vintage-chopper-bobber-6a9fad13991a4b0dbcfc1b7be930ea10
+- moto-bobber2.txt: "Harley-Davidson Seventy-Two HD FXT 2015" by Alex.Ka., https://sketchfab.com/3d-models/harley-davidson-seventy-two-hd-fxt-2015-15e67a3076494bb99ba7504c9913ceb5
