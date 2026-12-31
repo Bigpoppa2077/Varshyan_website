@@ -1,4 +1,5 @@
 {
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)\\.(txt|webp|jpg|png)",
@@ -34,13 +35,23 @@
   ],
   "redirects": [
     {
-      "source": "/main",
+      "source": "/game",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/main/",
+      "source": "/game/",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/main",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/main/",
+      "destination": "/work/",
       "permanent": true
     }
   ]
